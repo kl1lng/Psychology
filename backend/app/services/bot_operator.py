@@ -13,6 +13,7 @@ import re
 from typing import Optional, Tuple, List, Dict, Any
 
 FAQ_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "faq_knowledge.json")
+CHAT_TOPICS_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "chat_topics.json")
 
 # ─── System Prompt for LLM Integration ─────────────────────────────────────────
 AI_SEZIM_SYSTEM_PROMPT = """Ты — AISezim, эмпатичный психологический ассистент для школьников. 
@@ -98,6 +99,40 @@ def _load_faq() -> list:
         except Exception:
             _faq_data = []
     return _faq_data
+
+
+_chat_topics: Optional[dict] = None
+
+
+def _load_chat_topics() -> dict:
+    global _chat_topics
+    if _chat_topics is None:
+        try:
+            with open(CHAT_TOPICS_PATH, "r", encoding="utf-8") as f:
+                _chat_topics = json.load(f)
+        except Exception:
+            _chat_topics = {"topics": []}
+    return _chat_topics
+
+
+def _normalize_topic(text: str) -> str:
+    return re.sub(r"[\s.!?…]+$", "", text.strip().lower())
+
+
+def find_topic_answer(user_message: str) -> Optional[Dict[str, Any]]:
+    """Return the prepared answer when the message is exactly one of the ready-made topic buttons."""
+    normalized = _normalize_topic(user_message)
+    for topic in _load_chat_topics().get("topics", []):
+        for lang, title in topic.get("title", {}).items():
+            if _normalize_topic(title) == normalized:
+                talk_label = "Психологпен сөйлесу" if lang == "kk" else "Поговорить с психологом"
+                return {
+                    "reply": topic["answer"][lang],
+                    "is_crisis": False,
+                    "suggest_appointment": False,
+                    "quick_actions": [talk_label],
+                }
+    return None
 
 
 def detect_language(text: str) -> str:
@@ -248,6 +283,11 @@ def process_chat_message(user_message: str, forced_lang: Optional[str] = None) -
     6. General Empathic Active Listening
     """
     lang = forced_lang or detect_language(user_message)
+
+    # 0. Ready-made topic buttons (exact title match only, so free text still goes through crisis checks)
+    topic_reply = find_topic_answer(user_message)
+    if topic_reply:
+        return topic_reply
 
     # 1. Level 1: Crisis Red Flags
     is_crisis, crisis_lang = check_level_1_crisis(user_message)

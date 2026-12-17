@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Send, Phone, User, Clock, MessageSquare, Calendar } from 'lucide-react';
+import { Send, Phone, User, Clock, MessageSquare, Calendar, ListChecks, ChevronDown } from 'lucide-react';
+import chatTopics from '@/content/chat-topics.json';
 import { LogoIcon } from '@/components/ui/logo-icon';
 import { chatApi, appointmentsApi } from '@/lib/api';
 import { ChatMessage, DialogStatus, Dialog } from '@/types/chat';
@@ -19,6 +20,8 @@ export default function ChatPage() {
   const [status, setStatus] = useState<DialogStatus>('BOT');
   const [typing, setTyping] = useState(false);
   const [quickActions, setQuickActions] = useState<string[]>([]);
+  const [showTopics, setShowTopics] = useState(true);
+  const topicLang: 'kk' | 'ru' = lang === 'kk' ? 'kk' : 'ru';
   const bottomRef = useRef<HTMLDivElement>(null);
   const seenMessageIds = useRef(new Set<string>());
 
@@ -44,6 +47,7 @@ export default function ChatPage() {
           if (data.id) setDialogId(data.id);
           if (data.status) setStatus(data.status);
           if (data.messages && data.messages.length > 0) {
+            setShowTopics(false);
             seenMessageIds.current = new Set(data.messages.map((message) => message.id));
             setMessages(data.messages);
           }
@@ -102,9 +106,14 @@ export default function ChatPage() {
   async function sendMessage(e: React.FormEvent) {
     e.preventDefault();
     if (!input.trim() || sending) return;
-
     const content = input.trim();
     setInput('');
+    await sendContent(content);
+  }
+
+  async function sendContent(content: string) {
+    if (sending) return;
+    setShowTopics(false);
     setSending(true);
     setSendError(false);
     setQuickActions([]);
@@ -380,6 +389,43 @@ export default function ChatPage() {
               <span>{action}</span>
             </button>
           ))}
+        </div>
+      )}
+
+      {/* Ready-made topics */}
+      {status === 'BOT' && (
+        <div className="shrink-0 mb-2">
+          <button
+            type="button"
+            onClick={() => setShowTopics((value) => !value)}
+            aria-expanded={showTopics}
+            aria-controls="chat-topics"
+            className="flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-300 px-1 py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            <ListChecks size={14} aria-hidden />
+            <span>{lang === 'kk' ? 'Тақырып таңдау' : 'Выбрать тему'}</span>
+            <ChevronDown size={14} aria-hidden className={`transition-transform ${showTopics ? 'rotate-180' : ''}`} />
+          </button>
+          {showTopics && (
+            <div id="chat-topics" className="mt-1 max-h-60 overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 shadow-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {chatTopics.topics.map((topic) => (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    disabled={sending}
+                    onClick={() => sendContent(topic.title[topicLang])}
+                    className="text-left rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 px-3 py-2 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-brand-500/50 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-colors"
+                  >
+                    {topic.title[topicLang]}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 rounded-xl bg-rose-500/10 border border-rose-500/20 p-2.5 text-[11px] leading-relaxed text-rose-800 dark:text-rose-200">
+                {chatTopics.important_note[topicLang]}
+              </p>
+            </div>
+          )}
         </div>
       )}
 

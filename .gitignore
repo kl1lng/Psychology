@@ -30,6 +30,7 @@ frontend/recordings/
 backend/app/static/*
 !backend/app/static/.gitkeep
 data/
+!backend/app/data/
 ops/.env
 playwright-report/
 test-results/

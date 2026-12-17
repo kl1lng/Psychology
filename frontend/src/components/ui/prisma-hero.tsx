@@ -97,7 +97,7 @@ export const PrismaHero = () => {
       ];
 
   return (
-    <section className="h-screen w-full p-2 md:p-4 bg-black">
+    <section className="h-[72svh] md:h-screen w-full p-2 md:p-4 bg-black">
       <div className="relative h-full w-full overflow-hidden rounded-2xl md:rounded-[2rem] bg-zinc-950">
         {/* Luminous Ambient Glow Background (Active immediately & during video load) */}
         <div className="absolute inset-0 bg-[#050608] overflow-hidden pointer-events-none">

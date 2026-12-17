@@ -1,20 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import {
-  ClipboardList,
-  MessageCircle,
-  Trophy,
-  Headphones,
-  Star,
-  Shield,
-  ShieldCheck,
-  Wind,
-  HelpCircle,
-  Sparkles,
-  ArrowRight,
-} from 'lucide-react';
+import { Star, Shield, ShieldCheck, Sparkles } from 'lucide-react';
+import { HomeSections } from '@/components/home-sections';
 import { authApi } from '@/lib/api';
 import { User } from '@/types/user';
 import { useLanguage } from '@/context/language-context';
@@ -44,49 +32,6 @@ export default function StudentHome() {
       setGreeting(lang === 'kk' ? 'Қайырлы кеш' : 'Добрый вечер');
     }
   }, [lang]);
-
-  const quickActions = [
-    {
-      href: '/tests',
-      title: lang === 'kk' ? 'Психологиялық тесттер' : 'Психологические тесты',
-      desc: lang === 'kk' ? 'Стресс пен мазасыздық деңгейін анықтау' : 'Узнай свой уровень стресса и тревоги',
-      icon: ClipboardList,
-      color: 'from-blue-500/20 to-indigo-500/20 text-blue-600 dark:text-blue-400 border-blue-500/30',
-      badge: lang === 'kk' ? '+50 балл' : '+50 баллов',
-    },
-    {
-      href: '/self-help',
-      title: lang === 'kk' ? 'Тыныс алу & КПТ тренажеры' : 'Дыхание & КПТ тренажеры',
-      desc: lang === 'kk' ? 'Шұғыл тынышталуға арналған 4-4-4-4 әдісі' : 'Техники снятия паники и тревожных мыслей',
-      icon: Wind,
-      color: 'from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-      badge: lang === 'kk' ? 'Экспресс' : 'Экспресс',
-    },
-    {
-      href: '/chat',
-      title: lang === 'kk' ? 'Анонимді чат' : 'Чат с психологом',
-      desc: lang === 'kk' ? 'Психологпен немесе ЖИ-көмекшімен сырласу' : 'Конфиденциальная поддержка в любое время',
-      icon: MessageCircle,
-      color: 'from-violet-500/20 to-purple-500/20 text-violet-600 dark:text-violet-400 border-violet-500/30',
-      badge: '24/7',
-    },
-    {
-      href: '/qa',
-      title: lang === 'kk' ? 'Сұрақ-жауап тақтасы' : 'Анонимные вопросы',
-      desc: lang === 'kk' ? 'Маманға жасырын сұрақ қойып, жауап алу' : 'Задай вопрос специалисту анонимно',
-      icon: HelpCircle,
-      color: 'from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30',
-      badge: lang === 'kk' ? 'Құпия' : 'Анонимно',
-    },
-    {
-      href: '/podcasts',
-      title: lang === 'kk' ? 'Медитация & Подкастар' : 'Медитации и подкасты',
-      desc: lang === 'kk' ? 'Релаксация және ұйқыны жақсарту аудиолары' : 'Расслабляющий контент и аудио-практики',
-      icon: Headphones,
-      color: 'from-cyan-500/20 to-blue-500/20 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
-      badge: lang === 'kk' ? 'Аудио' : 'Аудио',
-    },
-  ];
 
   return (
     <div className="space-y-6">
@@ -128,125 +73,35 @@ export default function StudentHome() {
         </div>
       </div>
 
-      {/* ─── 2. KEY METRICS ─────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4">
-        {/* KPI 1: Points */}
-        <div className="bg-white dark:bg-zinc-900/80 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div className="flex justify-between items-start mb-2">
-            <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-600 dark:text-amber-400">
-              <Star size={20} className="fill-amber-500 text-amber-500" />
-            </div>
-            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
-              {lang === 'kk' ? 'Бонус' : 'Бонус'}
-            </span>
+      {/* ─── 2. MAIN SECTIONS (2 columns on phone, as in the product sketch) ─── */}
+      <HomeSections lang={lang === 'kk' ? 'kk' : 'ru'} />
+
+      {/* ─── 3. POINTS & THOUGHT OF THE DAY ──────────────────────────────────── */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="bg-white dark:bg-zinc-900/80 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-4">
+          <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+            <Star size={20} className="fill-amber-500 text-amber-500" aria-hidden />
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100">
+            <div className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
               {user?.points_balance || 0}
             </div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
               {lang === 'kk' ? 'Жинақталған ұпай' : 'Баллов накоплено'}
             </div>
           </div>
         </div>
 
-        {/* KPI 2: Tools */}
-        <div className="bg-white dark:bg-zinc-900/80 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div className="flex justify-between items-start mb-2">
-            <div className="p-2.5 bg-brand-500/10 border border-brand-500/20 rounded-xl text-brand-600 dark:text-brand-400">
-              <Sparkles size={20} />
-            </div>
-            <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-full">
-              {lang === 'kk' ? 'Тәжірибе' : 'Практика'}
-            </span>
+        <div className="sm:col-span-2 bg-gradient-to-br from-brand-500/10 via-indigo-500/10 to-purple-500/10 rounded-2xl p-4 sm:p-5 border border-brand-500/20 space-y-2">
+          <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold text-xs">
+            <Sparkles size={16} aria-hidden />
+            <span>{lang === 'kk' ? 'Күннің психологиялық кеңесі' : 'Мысль дня'}</span>
           </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100">
-              6 {lang === 'kk' ? 'құрал' : 'модулей'}
-            </div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              {lang === 'kk' ? 'Өзін-өзі дамыту' : 'Для психологической помощи'}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ─── 3. BENTO MAIN CONTENT (2 COLUMNS) ──────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* LEFT COLUMN (4 cols): Self-Care Recommendation */}
-        <div className="lg:col-span-4 space-y-6">
-          {/* Daily Motivational Affirmation Card */}
-          <div className="bg-gradient-to-br from-brand-500/10 via-indigo-500/10 to-purple-500/10 rounded-3xl p-5 sm:p-6 border border-brand-500/20 space-y-3">
-            <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold text-xs">
-              <Sparkles size={16} />
-              <span>{lang === 'kk' ? 'Күннің психологиялық кеңесі' : 'Мысль дня'}</span>
-            </div>
-            <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 leading-relaxed italic">
-              {lang === 'kk'
-                ? '«Қателік жасаудан қорықпа. Әрбір қиындық — сенің мықты әрі тәжірибелі болуыңа көмектесетін баспалдақ.»'
-                : '«Ошибки — это естественная часть пути. Каждая сложная ситуация делает тебя мудрее и увереннее.»'}
-            </p>
-            <div className="pt-1 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">
-              <span>{lang === 'kk' ? 'AISezim қолдау қызметі' : 'Служба заботы AISezim'}</span>
-              <Link href="/self-help" className="text-brand-600 dark:text-brand-400 hover:underline font-bold">
-                {lang === 'kk' ? 'Жаттығулар' : 'Практики'} →
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN (8 cols): Quick Hub & Visual Weekly Progress */}
-        <div className="lg:col-span-8 space-y-6">
-          {/* Quick Access Modules Grid */}
-          <div className="bg-white dark:bg-zinc-900/80 rounded-3xl p-5 sm:p-6 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="font-bold text-lg text-zinc-900 dark:text-zinc-100">
-                  {lang === 'kk' ? 'Негізгі бөлімдер мен көмек' : 'Быстрый доступ'}
-                </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  {lang === 'kk' ? 'Бүгін не істегің келеді?' : 'Выбери, что тебе нужно прямо сейчас'}
-                </p>
-              </div>
-              <span className="text-xs font-semibold text-zinc-400">
-                {lang === 'kk' ? 'Барлығы қолжетімді' : 'Доступно 24/7'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {quickActions.map(({ href, title, desc, icon: Icon, color, badge }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 hover:bg-white dark:hover:bg-zinc-800 hover:border-brand-500/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden"
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} border flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                      <Icon size={20} />
-                    </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-700/80 text-zinc-700 dark:text-zinc-300">
-                      {badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors flex items-center gap-1">
-                      <span>{title}</span>
-                    </h3>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed line-clamp-2">
-                      {desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-3 pt-2 border-t border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-between text-[11px] font-semibold text-brand-600 dark:text-brand-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span>{lang === 'kk' ? 'Көшу' : 'Перейти'}</span>
-                    <ArrowRight size={13} />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
+          <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 leading-relaxed italic">
+            {lang === 'kk'
+              ? '«Қателік жасаудан қорықпа. Әрбір қиындық — сенің мықты әрі тәжірибелі болуыңа көмектесетін баспалдақ.»'
+              : '«Ошибки — это естественная часть пути. Каждая сложная ситуация делает тебя мудрее и увереннее.»'}
+          </p>
         </div>
       </div>
     </div>
