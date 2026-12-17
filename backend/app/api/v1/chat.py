@@ -19,6 +19,7 @@ from app.schemas.chat import (
 )
 from app.services.bot_operator import process_chat_message
 from app.services.alerts import notify_emergency
+from app.services import llm
 
 router = APIRouter(prefix="/chat", tags=["Chat"])
 
@@ -89,6 +90,29 @@ def _save_message(sb, dialog_id: str, sender_role: SenderRole, content: str) -> 
     return msg
 
 
+def _recent_history(sb, dialog_id: str, limit: int = 10) -> list:
+    """Last student/bot messages of the dialog, oldest first (psychologist messages are left out)."""
+    try:
+        rows = (
+            sb.table("chat_messages")
+            .select("sender_role, content, created_at")
+            .eq("dialog_id", dialog_id)
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+            .data
+            or []
+        )
+    except Exception:
+        return []
+    rows.reverse()
+    return [
+        {"role": r["sender_role"], "content": r["content"]}
+        for r in rows
+        if r.get("sender_role") in (SenderRole.STUDENT.value, SenderRole.BOT.value)
+    ]
+
+
 # ─── Send message ─────────────────────────────────────────────────────────────
 @router.post("/message")
 async def send_message(
@@ -113,6 +137,12 @@ async def send_message(
     is_crisis = bot_result.get("is_crisis", False)
     suggest_appointment = bot_result.get("suggest_appointment", False)
     quick_actions = bot_result.get("quick_actions", [])
+
+    # Free text with no rule-based answer: let Gemini reply if it is configured.
+    if bot_result.get("llm_fallback") and llm.is_enabled():
+        ai_reply = await llm.gemini_reply(_recent_history(sb, dialog_id))
+        if ai_reply:
+            bot_reply = ai_reply
 
     if is_crisis:
         current_status = DialogStatus.WAITING_PSYCHOLOGIST.value

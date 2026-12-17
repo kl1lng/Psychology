@@ -12,6 +12,11 @@ class Settings(BaseSettings):
 
     # Private in-network PostgREST endpoint backed by the project's PostgreSQL database.
     database_api_url: str = "http://localhost:3001"
+
+    # Optional Gemini replies in the student chat (empty key = rule-based bot only).
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-flash-latest"
+    gemini_timeout_seconds: float = 12.0
     internal_database_jwt_secret: str = ""
     local_storage_path: str = "static"
 

@@ -320,6 +320,7 @@ def process_chat_message(user_message: str, forced_lang: Optional[str] = None) -
         "is_crisis": False,
         "suggest_appointment": False,
         "quick_actions": ["Психологпен сөйлесу" if lang == "kk" else "Поговорить с психологом"],
+        "llm_fallback": True,
     }
 
 
