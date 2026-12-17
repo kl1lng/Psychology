@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Headphones, Music } from 'lucide-react';
 import { podcastsApi } from '@/lib/api';
 import AudioPlayer from '@/components/audio-player';
+import { ExpertMediaList } from '@/components/expert-media-list';
 import { formatDate } from '@/lib/utils';
 import { useLanguage } from '@/context/language-context';
 
@@ -39,6 +40,12 @@ export default function PodcastsPage() {
           {t.podcastsPage?.subtitle || (lang === 'kk' ? 'Стрессті төмендетуге арналған тыныштандыратын мазмұн' : 'Расслабляющий контент для снижения стресса')}
         </p>
       </div>
+
+      <ExpertMediaList lang={lang === 'kk' ? 'kk' : 'ru'} />
+
+      <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+        {lang === 'kk' ? 'Мектеп психологынан' : 'От школьного психолога'}
+      </h2>
 
       {loading ? (
         <div className="space-y-4">

@@ -43,11 +43,12 @@ Git-репозиторий создан 2026-10-14 по просьбе поль�
 | `(psychologist)/dashboard`, `archive`, `archive/[id]` | `analyticsApi` → `/analytics/dashboard`, `/activity`, `/class-comparison`, `/results`, `/monthly-comparison`, `/results/{student_id}`, `/assessment/{id}`, `/student/{id}/notes` → `analytics.py` | users, assessment_results, question_responses, mood_entries, dialogs, psychologist_notes; same-student/same-method scale comparison between two rolling 30-day periods |
 | `(student)/qa`, `(psychologist)/qa-moderation` | `qaApi` → `/qa/ask`, `/feed`, `/moderation`, `/answer/{id}`, `/like/{id}` → `qa.py` | qa_questions; memory fallback |
 | `(student)/podcasts`, `(psychologist)/podcasts/upload` | `podcastsApi` → `/podcasts/`, `/upload`, DELETE `/{id}` → `podcasts.py` | metadata в PostgreSQL; аудиофайл в `LOCAL_STORAGE_PATH/podcasts`, выдаётся через `/static` |
+| `(student)/podcasts` — блок «Білікті психологтардан» | `components/expert-media-list.tsx` ← `content/expert-media.ts` | статический список 3 видео (YouTube) и 3 подкастов (Apple Podcasts); внешние ссылки в новой вкладке, без встраивания и без API |
 | `(student)/leaderboard` | API клиент → `/leaderboard/` → `leaderboard.py` | users.points_balance; get_current_user guard |
 | `(admin)/admin/dashboard` | `adminApi`, `departmentsApi` → `/admin/stats`, `/users`, `/users/{id}`, `/departments/`, `/{id}` → admin.py / departments.py | users, departments; связанные записи при удалении; DepartmentStore fallback |
 | Профиль пользователя | `usersApi` → `/users/{id}` → `users.py` | users |
 | `(teacher)/teacher/dashboard` | Локальные данные страницы и PDF-шаблоны | Академические тесты/ҚМЖ представлены demo-константами; backend flow не подтверждён |
-| `breathing`, `(student)/self-help` | Компоненты самопомощи | box-breathing, audio-player; клиентская логика |
+| `breathing`, `(student)/self-help` | Компоненты самопомощи; первая вкладка «Сізге көмектесетін техникалар» — `components/self-help-techniques.tsx` ← `content/self-help-techniques.ts` | 13 техник в 4 группах (kk от владельца, ru — перевод на проверку психологу); карточка с названием, описание в `<dialog>`; box-breathing, audio-player; клиентская логика |
 
 Route groups `(student)`, `(psychologist)` и т. п. не входят в URL: например `/tests`, `/dashboard`, `/archive`. `app/psychologist/dashboard/page.tsx` отдельно переиспользует страницу `(psychologist)/dashboard`. Также существуют `app/page.tsx` и `(student)/page.tsx`: при работе с корневым URL проверяй обе, сборка в рамках анализа не проверялась.
 

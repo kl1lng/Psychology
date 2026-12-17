@@ -11,14 +11,16 @@ import {
   ShieldCheck,
   Zap,
   HelpCircle,
+  ListChecks,
 } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/logo-icon';
 import { useLanguage } from '@/context/language-context';
 import { BoxBreathing } from '@/components/box-breathing';
+import { SelfHelpTechniques } from '@/components/self-help-techniques';
 
 export default function SelfHelpPage() {
   const { lang } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'breathing' | 'cbt'>('breathing');
+  const [activeTab, setActiveTab] = useState<'techniques' | 'breathing' | 'cbt'>('techniques');
 
   // ─── 2. CBT Thought Restructuring Master (4 Steps) ──────────────────────────
   const [cbtStep, setCbtStep] = useState(1);
@@ -59,7 +61,20 @@ export default function SelfHelpPage() {
       </div>
 
       {/* Segmented Control Tabs */}
-      <div className="bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200/80 dark:border-zinc-700/80 grid grid-cols-2 gap-1 shadow-sm">
+      <div className="bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200/80 dark:border-zinc-700/80 grid grid-cols-1 sm:grid-cols-3 gap-1 shadow-sm">
+        <button
+          type="button"
+          onClick={() => setActiveTab('techniques')}
+          className={`flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ease-in-out ${
+            activeTab === 'techniques'
+              ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold shadow-xs border border-zinc-200/80 dark:border-zinc-700'
+              : 'bg-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+          }`}
+        >
+          <ListChecks size={18} className={activeTab === 'techniques' ? 'text-brand-600 dark:text-brand-400' : 'text-zinc-400'} />
+          <span>{lang === 'kk' ? 'Көмектесетін техникалар' : 'Техники самопомощи'}</span>
+        </button>
+
         <button
           type="button"
           onClick={() => setActiveTab('breathing')}
@@ -86,6 +101,10 @@ export default function SelfHelpPage() {
           <span>{lang === 'kk' ? 'КПТ-Ойларды талдау' : 'КПТ-Разбор мыслей'}</span>
         </button>
       </div>
+
+      {activeTab === 'techniques' && (
+        <SelfHelpTechniques lang={lang === 'kk' ? 'kk' : 'ru'} />
+      )}
 
       {/* ─── TAB 1: BREATHING SIMULATOR ─── */}
       {activeTab === 'breathing' && (
