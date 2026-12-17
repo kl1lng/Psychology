@@ -5,7 +5,7 @@ import { AuthProvider } from '@/context/auth-context';
 import { ThemeProvider } from '@/providers/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'AISezim — Школьная психологическая платформа',
+  title: 'SENIMEN — Школьная психологическая платформа',
   description: 'Платформа психологической поддержки школьников. Анонимное тестирование, чат с психологом, эмоциональный дневник.',
   keywords: 'психология, школьники, тревожность, психолог, поддержка',
   icons: {

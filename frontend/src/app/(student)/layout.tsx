@@ -19,7 +19,7 @@ import {
   Moon,
   User as UserIcon,
 } from 'lucide-react';
-import { LogoIcon } from '@/components/ui/logo-icon';
+import { LogoIcon, BrandWordmark } from '@/components/ui/logo-icon';
 import { useAuth } from '@/context/auth-context';
 import { useLanguage } from '@/context/language-context';
 import { useTheme } from 'next-themes';
@@ -63,7 +63,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
     return (
       <StitchLoader
         type="student"
-        title={t.layout?.platformTitle || (lang === 'kk' ? 'AISezim платформасы' : 'Платформа AISezim')}
+        title={t.layout?.platformTitle || (lang === 'kk' ? 'SENIMEN платформасы' : 'Платформа SENIMEN')}
         subtitle={t.layout?.loadingServices || (lang === 'kk' ? 'Психологиялық сервистер мен профильді жүктеу...' : 'Загрузка психологических сервисов и профиля...')}
       />
     );
@@ -83,11 +83,11 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
     <div className="flex min-h-screen bg-white dark:bg-black text-gray-900 dark:text-gray-200 transition-colors duration-300">
       {/* Mobile Top Header (md:hidden) */}
       <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-gray-200 dark:border-white/10 flex md:hidden items-center justify-between px-4 h-14 transition-colors duration-300">
-        {/* Left: AISezim Logo */}
+        {/* Left: SENIMEN Logo */}
         <div className="flex items-center gap-2.5">
           <LogoIcon className="w-7 h-7 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <div>
-            <span className="text-gray-900 dark:text-white font-bold text-sm tracking-tight">AISezim</span>
+            <span className="text-gray-900 dark:text-white font-bold text-sm tracking-tight"><BrandWordmark /></span>
             <span className="text-[10px] text-gray-500 dark:text-white/40 block -mt-0.5 font-medium">
               {lang === 'kk' ? 'Оқушы кабинеті' : 'Кабинет ученика'}
             </span>
@@ -225,7 +225,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
           <div className="flex items-center gap-2.5">
             <LogoIcon className="w-8 h-8 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <div>
-              <div className="text-gray-900 dark:text-white font-bold text-sm tracking-tight">AISezim</div>
+              <div className="text-gray-900 dark:text-white font-bold text-sm tracking-tight"><BrandWordmark /></div>
               <div className="text-gray-500 dark:text-white/40 text-[10px]">{t.sidebar.studentCabinet}</div>
             </div>
           </div>

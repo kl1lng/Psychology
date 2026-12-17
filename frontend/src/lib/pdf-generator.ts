@@ -121,7 +121,7 @@ function reportPage(content: string, pageNumber: number, totalPages: number, ext
     <section class="report-page ${extraClass}" style="width:${PAGE_WIDTH}px;height:${PAGE_HEIGHT}px">
       <div class="report-content">${content}</div>
       <footer class="report-footer">
-        <span>AISezim · Психологическая служба · Конфиденциально</span>
+        <span>SENIMEN · Психологическая служба · Конфиденциально</span>
         <span>Страница ${pageNumber} из ${totalPages}</span>
       </footer>
     </section>`;
@@ -198,7 +198,7 @@ export async function generatePdfReport(data: UniversalReportData, filename?: st
 
   const totalPages = answerPages.length + 1;
   const overview = `
-    <div class="report-topline"><span class="brand">AISezim</span><span>Психологическая служба · Протокол обследования</span></div>
+    <div class="report-topline"><span class="brand">SENIMEN</span><span>Психологическая служба · Протокол обследования</span></div>
     <h1 class="doc-title">Индивидуальный отчёт</h1>
     <p class="doc-subtitle">${testName}${data.isDemo ? ' · Демонстрационный отчёт: данные вымышлены' : ''}</p>
     <div class="identity">
@@ -245,7 +245,7 @@ export async function generatePdfReport(data: UniversalReportData, filename?: st
       ? '<colgroup><col style="width:7%"><col style="width:35%"><col style="width:25%"><col style="width:33%"></colgroup>'
       : '<colgroup><col style="width:7%"><col style="width:61%"><col style="width:18%"><col style="width:14%"></colgroup>';
     const answerContent = `
-      <div class="report-topline"><span class="brand">AISezim</span><span>${studentName} · ${className}</span></div>
+      <div class="report-topline"><span class="brand">SENIMEN</span><span>${studentName} · ${className}</span></div>
       <h2 class="answers-heading">Ответы на вопросы</h2>
       <div class="answers-caption">${testName} · вопросы ${start}–${end} из ${data.answers.length}${data.isDemo ? ' · Данные вымышлены' : ''}</div>
       <table>${columns}

@@ -194,7 +194,7 @@ export const PrismaHero = () => {
                 className="font-medium leading-[0.85] tracking-[-0.07em] text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[7vw]"
                 style={{ color: "#E1E0CC" }}
               >
-                <WordsPullUp text="AISezim" showAsterisk />
+                <WordsPullUp text="SENIMEN" />
               </h1>
             </div>
 

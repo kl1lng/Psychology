@@ -26,7 +26,7 @@ import { useLanguage } from '@/context/language-context';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { HeaderControls } from '@/components/ui/header-controls';
 import { StitchLoader } from '@/components/ui/stitch-loader';
-import { LogoIcon } from '@/components/ui/logo-icon';
+import { LogoIcon, BrandWordmark } from '@/components/ui/logo-icon';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -82,7 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-2">
           <LogoIcon className="w-6 h-6 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span className="font-bold text-lg text-[#3525cd] dark:text-indigo-400 font-['Plus_Jakarta_Sans',sans-serif]">
-            AISezim · Администратор
+            <BrandWordmark /> · Администратор
           </span>
         </div>
         <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <LogoIcon className="w-8 h-8 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <div>
                 <h1 className="text-2xl font-black text-[#3525cd] dark:text-indigo-400 font-['Plus_Jakarta_Sans',sans-serif] tracking-tight leading-none">
-                  AISezim
+                  <BrandWordmark />
                 </h1>
                 <p className="text-xs font-semibold text-[#464555] dark:text-zinc-400 mt-1">
                   Управление школой

@@ -22,7 +22,7 @@ import { useTheme } from 'next-themes';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { HeaderControls } from '@/components/ui/header-controls';
 import { StitchLoader } from '@/components/ui/stitch-loader';
-import { LogoIcon } from '@/components/ui/logo-icon';
+import { LogoIcon, BrandWordmark } from '@/components/ui/logo-icon';
 import { intakesApi } from '@/lib/api';
 
 export default function PsychologistLayout({ children }: { children: React.ReactNode }) {
@@ -89,11 +89,11 @@ export default function PsychologistLayout({ children }: { children: React.React
     <div className="flex min-h-screen bg-white dark:bg-black text-gray-900 dark:text-gray-200 transition-colors duration-300">
       {/* Mobile Top Header (md:hidden) */}
       <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-gray-200 dark:border-white/10 flex md:hidden items-center justify-between px-4 h-14 transition-colors duration-300">
-        {/* Left: AISezim Logo */}
+        {/* Left: SENIMEN Logo */}
         <div className="flex items-center gap-2.5">
           <LogoIcon className="w-7 h-7 text-purple-600 dark:text-purple-400 shrink-0" />
           <div>
-            <span className="text-gray-900 dark:text-white font-bold text-sm tracking-tight">AISezim</span>
+            <span className="text-gray-900 dark:text-white font-bold text-sm tracking-tight"><BrandWordmark /></span>
             <span className="text-[10px] text-gray-500 dark:text-white/40 block -mt-0.5 font-medium">
               {lang === 'kk' ? 'Психолог кабинеті' : 'Кабинет психолога'}
             </span>
@@ -220,7 +220,7 @@ export default function PsychologistLayout({ children }: { children: React.React
           <div className="flex items-center gap-2.5">
             <LogoIcon className="w-8 h-8 text-purple-600 dark:text-purple-400 shrink-0" />
             <div>
-              <div className="text-gray-900 dark:text-white font-bold text-sm tracking-tight">AISezim</div>
+              <div className="text-gray-900 dark:text-white font-bold text-sm tracking-tight"><BrandWordmark /></div>
               <div className="text-gray-500 dark:text-white/40 text-[10px]">{t.sidebar.psychologistCabinet}</div>
             </div>
           </div>

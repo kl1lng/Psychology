@@ -196,7 +196,7 @@ export const StudentIndividualReport: React.FC<StudentIndividualReportProps> = (
       >
         <div style={{ flex: 1, maxWidth: '65%' }}>
           <div style={{ fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', color: '#64748b' }}>
-            Школьная психологическая служба • Платформа AISezim
+            Школьная психологическая служба • Платформа SENIMEN
           </div>
           <div style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
             ИНДИВИДУАЛЬНЫЙ ПРОТОКОЛ ПСИХОДИАГНОСТИКИ
@@ -450,7 +450,7 @@ export const StudentIndividualReport: React.FC<StudentIndividualReportProps> = (
       </div>
 
       <div style={{ textAlign: 'center', fontSize: '8.5px', color: '#94a3b8', marginTop: '20px', pageBreakInside: 'avoid' }}>
-        Документ сформирован автоматически цифровой платформой психологической поддержки AISezim
+        Документ сформирован автоматически цифровой платформой психологической поддержки SENIMEN
       </div>
     </div>
   );

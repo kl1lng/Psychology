@@ -470,7 +470,7 @@ export default function DashboardPage() {
         <div className="min-w-0 flex-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-xs font-bold mb-2 border border-purple-200 dark:border-purple-800">
             <LogoIcon className="w-3.5 h-3.5" />
-            <span>Кабинет педагога-психолога • AISezim</span>
+            <span>Кабинет педагога-психолога • SENIMEN</span>
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight break-words">
             Психодиагностика и мониторинг климата
@@ -1195,7 +1195,7 @@ export default function DashboardPage() {
             testTitle={currentPsychTest.title}
             students={classSummaryRows}
             isDemo={isDemo}
-            teacherDepartmentName="Служба психологической поддержки AISezim"
+            teacherDepartmentName="Служба психологической поддержки SENIMEN"
           />
         </div>
 

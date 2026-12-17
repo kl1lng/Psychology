@@ -11,8 +11,8 @@ logger = logging.getLogger("aisezim")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 
 app = FastAPI(
-    title="AISezim API",
-    description="Backend for AISezim Educational & Psychological Platform",
+    title="SENIMEN API",
+    description="Backend for SENIMEN Educational & Psychological Platform",
     version="2.1.0",
     docs_url="/docs",
     redoc_url="/redoc",
@@ -70,7 +70,7 @@ app.include_router(api_router)
 async def health_check():
     return {
         "status": "ok",
-        "service": "AISezim API",
+        "service": "SENIMEN API",
         "version": "2.1.0",
     }
 
@@ -78,7 +78,7 @@ async def health_check():
 @app.get("/", tags=["System"])
 async def root():
     return {
-        "message": "AISezim API",
+        "message": "SENIMEN API",
         "docs": "/docs",
         "health": "/health",
     }

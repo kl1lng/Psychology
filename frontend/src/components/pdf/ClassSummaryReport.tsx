@@ -86,7 +86,7 @@ export const ClassSummaryReport: React.FC<ClassSummaryReportProps> = ({
 
         <div style={{ textAlign: 'right', fontSize: '11px', color: '#64748b' }}>
           <div>Дата выгрузки: <strong style={{ color: '#0f172a' }}>{formattedDate}</strong></div>
-          <div>Платформа: <strong style={{ color: '#0f172a' }}>AISezim</strong></div>
+          <div>Платформа: <strong style={{ color: '#0f172a' }}>SENIMEN</strong></div>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export const ClassSummaryReport: React.FC<ClassSummaryReportProps> = ({
       </div>
 
       <div style={{ textAlign: 'center', fontSize: '9px', color: '#94a3b8', marginTop: '24px' }}>
-        Документ сформирован автоматически цифровой платформой психологической поддержки AISezim
+        Документ сформирован автоматически цифровой платформой психологической поддержки SENIMEN
       </div>
     </div>
   );

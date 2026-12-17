@@ -158,7 +158,7 @@ export default function ChatArchivePage() {
                 {(selected.messages || []).map((message: ChatMessage) => (
                   <article key={message.id} className={`max-w-[90%] rounded-xl p-3 ${message.sender_role === 'PSYCHOLOGIST' ? 'ml-auto bg-indigo-600 text-white' : 'bg-slate-100 text-slate-800'}`}>
                     <div className="mb-1 flex justify-between gap-4 text-[11px] opacity-70">
-                      <span>{message.sender_role === 'STUDENT' ? (isKk ? 'Оқушы' : 'Ученик') : message.sender_role === 'PSYCHOLOGIST' ? (isKk ? 'Психолог' : 'Психолог') : 'AISezim'}</span>
+                      <span>{message.sender_role === 'STUDENT' ? (isKk ? 'Оқушы' : 'Ученик') : message.sender_role === 'PSYCHOLOGIST' ? (isKk ? 'Психолог' : 'Психолог') : 'SENIMEN'}</span>
                       <time>{formatOralTime(message.created_at, isKk ? 'kk-KZ' : 'ru-RU')}</time>
                     </div>
                     <p className="whitespace-pre-wrap text-sm">{message.content}</p>

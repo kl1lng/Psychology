@@ -107,7 +107,7 @@ async def send_message(
     # Save student message
     _save_message(sb, dialog_id, SenderRole.STUDENT, payload.content)
 
-    # Process message through AISezim router (Level 1 Red Flags, Level 2/3 Soft Escalation, Box Breathing, FAQ)
+    # Process message through SENIMEN router (Level 1 Red Flags, Level 2/3 Soft Escalation, Box Breathing, FAQ)
     bot_result = process_chat_message(payload.content)
     bot_reply = bot_result["reply"]
     is_crisis = bot_result.get("is_crisis", False)

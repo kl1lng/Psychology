@@ -93,7 +93,7 @@ export const dictionaries = {
       retry: 'Попробовать снова',
     },
     layout: {
-      platformTitle: 'Платформа AISezim',
+      platformTitle: 'Платформа SENIMEN',
       loadingServices: 'Загрузка психологических сервисов и профиля...',
       redirecting: 'Перенаправление',
       redirectingDesc: 'Переход в кабинет педагога-психолога...',
@@ -234,7 +234,7 @@ export const dictionaries = {
       retry: 'Қайта көру',
     },
     layout: {
-      platformTitle: 'AISezim платформасы',
+      platformTitle: 'SENIMEN платформасы',
       loadingServices: 'Психологиялық сервистер мен профильді жүктеу...',
       redirecting: 'Бағыттау',
       redirectingDesc: 'Педагог-психолог кабинетіне көшу...',

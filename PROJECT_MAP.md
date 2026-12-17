@@ -12,6 +12,8 @@ Stack: Next.js 15.5.28 / React 19.2.4 / TypeScript / Tailwind; FastAPI / Pydanti
 
 Git-репозиторий создан 2026-10-14 по просьбе пользователя для первой публикации. До этого локальной Git-истории не было; исходного HEAD для восстановления предыдущих файлов нет.
 
+Бренд в интерфейсе: SENIMEN (с 2026-12-17; прежнее название AISezim). Знак (две окружности) и цветной wordmark — `components/ui/logo-icon.tsx` (`LogoIcon`, `BrandWordmark`), цвета только логотипа — CSS-переменные `--brand-*` в `globals.css`; общая палитра не менялась. Внутренние имена (`aisezim2` Compose, роль БД `aisezim_api`, логгеры `aisezim.*`, домен) оставлены как есть.
+
 # Directory Map
 
 | Путь | Назначение |

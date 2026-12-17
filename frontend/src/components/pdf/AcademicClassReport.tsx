@@ -78,7 +78,7 @@ export const AcademicClassReport: React.FC<AcademicClassReportProps> = ({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <div style={{ fontSize: '18px', fontWeight: '800', color: '#047857', letterSpacing: '-0.5px' }}>
-              AISezim • ВЕДОМОСТЬ АКАДЕМИЧЕСКОЙ УСПЕВАЕМОСТИ
+              SENIMEN • ВЕДОМОСТЬ АКАДЕМИЧЕСКОЙ УСПЕВАЕМОСТИ
             </div>
             <div style={{ fontSize: '13px', fontWeight: '600', color: '#334155', marginTop: '4px' }}>
               {departmentName}

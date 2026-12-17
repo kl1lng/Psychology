@@ -1,10 +1,10 @@
 """
-AISezim Bot Operator — Multi-tiered Psychological Assistant & Router.
+SENIMEN Bot Operator — Multi-tiered Psychological Assistant & Router.
 
 Architecture:
 1. Level 1 Interception (Regex Red Flags): Critical crisis/self-harm triggers bypass LLM and immediately return safety scripts offering psychologist appointment.
 2. Level 2 & 3 Soft Escalation: Detects exams anxiety, bullying, family conflicts, or loneliness and softly guides to booking an appointment.
-3. Base Support & Active Listening: Empathic responses validated against the strict AISezim system prompt, offering Box Breathing and emotional support.
+3. Base Support & Active Listening: Empathic responses validated against the strict SENIMEN system prompt, offering Box Breathing and emotional support.
 """
 
 import json
@@ -16,7 +16,7 @@ FAQ_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "faq
 CHAT_TOPICS_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "chat_topics.json")
 
 # ─── System Prompt for LLM Integration ─────────────────────────────────────────
-AI_SEZIM_SYSTEM_PROMPT = """Ты — AISezim, эмпатичный психологический ассистент для школьников. 
+AI_SEZIM_SYSTEM_PROMPT = """Ты — SENIMEN, эмпатичный психологический ассистент для школьников. 
 Твоя задача: оказывать первичную эмоциональную поддержку методом активного слушания.
 
 СТРОГИЕ ПРАВИЛА:
@@ -259,7 +259,7 @@ def find_faq_answer(user_message: str, lang: str = "ru") -> Optional[str]:
 
 
 def get_general_empathic_response(user_message: str, lang: str = "ru") -> str:
-    """Generate a brief 2-sentence empathic response following AISezim guidelines."""
+    """Generate a brief 2-sentence empathic response following SENIMEN guidelines."""
     if lang == "kk":
         return (
             "Сенің сезімдерің маңызды және кез келген жағдайдан шығудың жолы бар. "

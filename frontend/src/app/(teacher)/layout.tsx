@@ -21,7 +21,7 @@ import { useLanguage } from '@/context/language-context';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { HeaderControls } from '@/components/ui/header-controls';
 import { StitchLoader } from '@/components/ui/stitch-loader';
-import { LogoIcon } from '@/components/ui/logo-icon';
+import { LogoIcon, BrandWordmark } from '@/components/ui/logo-icon';
 
 export default function TeacherLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -89,7 +89,7 @@ export default function TeacherLayout({ children }: { children: React.ReactNode 
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-base tracking-tight text-slate-900 dark:text-zinc-100">
-                      AISezim
+                      <BrandWordmark />
                     </span>
                     <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/50">
                       Кабинет учителя

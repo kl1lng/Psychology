@@ -62,7 +62,7 @@ async def book_appointment(
         sb.table("appointments").insert({
             "id": appointment_id,
             "student_id": student_id,
-            "notes": payload.notes or "Запись через чат AISezim",
+            "notes": payload.notes or "Запись через чат SENIMEN",
             "preferred_time": payload.preferred_time or "Как можно скорее",
             "status": "pending",
             "source": payload.source or "chat",

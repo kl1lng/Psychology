@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Eye, EyeOff, LogIn, UserX, FlaskConical } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
-import { LogoIcon } from '@/components/ui/logo-icon';
+import { LogoIcon, BrandWordmark } from '@/components/ui/logo-icon';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -78,7 +78,7 @@ export default function LoginPage() {
             <LogoIcon className="w-12 h-12 sm:w-14 sm:h-14 text-zinc-900 dark:text-white transition-colors" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-            AISezim
+            <BrandWordmark />
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 mt-0.5 text-xs sm:text-sm">
             Платформа психологической поддержки

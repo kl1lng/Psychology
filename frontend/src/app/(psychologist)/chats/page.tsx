@@ -403,7 +403,7 @@ export default function ChatsPage() {
                           {isBot && (
                             <div className="flex items-center gap-1.5 mb-1 text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
                               <Bot size={12} className="text-indigo-500 dark:text-indigo-400" />
-                              <span>AISezim Ассистент</span>
+                              <span>SENIMEN Ассистент</span>
                             </div>
                           )}
                           <div className="whitespace-pre-wrap">{msg.content}</div>

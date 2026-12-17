@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import List, Optional, Dict, Any
 from app.core.database import get_database
 
-# Default initial departments for AISezim school system
+# Default initial departments for SENIMEN school system
 DEFAULT_DEPARTMENTS: List[Dict[str, Any]] = [
     {
         "id": "dept-1",

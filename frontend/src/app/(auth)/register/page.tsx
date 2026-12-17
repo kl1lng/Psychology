@@ -134,7 +134,7 @@ export default function RegisterPage() {
             <LogoIcon className="w-12 h-12 sm:w-14 sm:h-14 text-zinc-900 dark:text-white transition-colors" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Создать аккаунт в AISezim
+            Создать аккаунт в SENIMEN
           </h1>
           <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
             Единая школьная платформа психологической поддержки
