@@ -35,6 +35,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const { lang, setLang } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Sidebar shortcuts act on the dashboard page: open the user form or scroll to a section.
+  const runDashboardAction = (action: 'new-user' | 'departments' | 'users') => {
+    setMobileMenuOpen(false);
+    if (pathname === '/admin/dashboard') {
+      window.dispatchEvent(new CustomEvent('admin:action', { detail: action }));
+    } else {
+      router.push(`/admin/dashboard?action=${action}`);
+    }
+  };
+
   useEffect(() => {
     if (!isLoading) {
       if (!user) {
@@ -134,13 +144,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {/* Action Button */}
-        <Link
-          href="/admin/dashboard"
+        <button
+          type="button"
+          onClick={() => runDashboardAction('new-user')}
           className="w-full bg-[#3525cd] hover:bg-[#4f46e5] text-white rounded-lg py-2.5 px-4 flex items-center justify-center gap-2 transition-colors mb-4 shadow-sm font-semibold text-xs"
         >
           <Plus className="w-4 h-4" />
-          <span>Добавить</span>
-        </Link>
+          <span>Добавить пользователя</span>
+        </button>
 
         {/* Navigation Items */}
         <div className="flex-1 flex flex-col gap-1 overflow-y-auto">
@@ -152,21 +163,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <span>Панель управления</span>
           </Link>
 
-          <Link
-            href="/admin/dashboard"
-            className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[#464555] dark:text-zinc-400 hover:bg-[#eff4ff] dark:hover:bg-zinc-800/60 hover:text-[#3525cd] dark:hover:text-indigo-300 font-semibold text-xs transition-colors"
+          <button
+            type="button"
+            onClick={() => runDashboardAction('departments')}
+            className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[#464555] dark:text-zinc-400 hover:bg-[#eff4ff] dark:hover:bg-zinc-800/60 hover:text-[#3525cd] dark:hover:text-indigo-300 font-semibold text-xs transition-colors w-full text-left"
           >
             <Network className="w-4 h-4" />
             <span>Управление кафедрами</span>
-          </Link>
+          </button>
 
-          <Link
-            href="/admin/dashboard"
-            className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[#464555] dark:text-zinc-400 hover:bg-[#eff4ff] dark:hover:bg-zinc-800/60 hover:text-[#3525cd] dark:hover:text-indigo-300 font-semibold text-xs transition-colors"
+          <button
+            type="button"
+            onClick={() => runDashboardAction('users')}
+            className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[#464555] dark:text-zinc-400 hover:bg-[#eff4ff] dark:hover:bg-zinc-800/60 hover:text-[#3525cd] dark:hover:text-indigo-300 font-semibold text-xs transition-colors w-full text-left"
           >
             <Users className="w-4 h-4" />
             <span>Реестр пользователей</span>
-          </Link>
+          </button>
 
           <Link
             href="/psychologist/dashboard"
@@ -240,6 +253,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <LayoutDashboard className="w-4 h-4" />
               <span>Панель управления</span>
             </Link>
+            <button type="button" onClick={() => runDashboardAction('new-user')} className="flex items-center gap-3 px-3 py-2 text-xs font-semibold text-[#464555] dark:text-zinc-300 text-left">
+              <Plus className="w-4 h-4" />
+              <span>Добавить пользователя</span>
+            </button>
+            <button type="button" onClick={() => runDashboardAction('departments')} className="flex items-center gap-3 px-3 py-2 text-xs font-semibold text-[#464555] dark:text-zinc-300 text-left">
+              <Network className="w-4 h-4" />
+              <span>Управление кафедрами</span>
+            </button>
+            <button type="button" onClick={() => runDashboardAction('users')} className="flex items-center gap-3 px-3 py-2 text-xs font-semibold text-[#464555] dark:text-zinc-300 text-left">
+              <Users className="w-4 h-4" />
+              <span>Реестр пользователей</span>
+            </button>
             <Link
               href="/psychologist/dashboard"
               onClick={() => setMobileMenuOpen(false)}

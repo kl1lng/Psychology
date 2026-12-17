@@ -39,6 +39,15 @@ function getErrorMessage(err: unknown, fallback: string): string {
       if (resp.data && typeof resp.data === 'object') {
         const data = resp.data as Record<string, unknown>;
         if (typeof data.detail === 'string') return data.detail;
+        // FastAPI validation errors come as a list: [{ loc: [..., 'email'], msg }]
+        if (Array.isArray(data.detail)) {
+          const fields = data.detail
+            .map((d) => (d && typeof d === 'object' ? (d as { loc?: unknown[] }).loc?.slice(-1)[0] : null))
+            .filter(Boolean);
+          if (fields.includes('email')) return 'Некорректная электронная почта. Пример: name@school.kz';
+          if (fields.includes('password')) return 'Пароль слишком короткий: нужно минимум 6 символов';
+          return 'Проверьте заполнение полей';
+        }
       }
     }
     if (typeof errorObj.message === 'string') return errorObj.message;
@@ -219,6 +228,26 @@ export default function AdminDashboardPage() {
     }
   }, [currentPage, pageSize, debouncedSearch, selectedRoleFilter, selectedDeptFilter]);
 
+  // Sidebar actions from the admin layout: open the form or scroll to a section.
+  useEffect(() => {
+    const run = (action: string | null) => {
+      if (action === 'new-user') {
+        setShowCreateUserModal(true);
+      } else if (action === 'departments' || action === 'users') {
+        document.getElementById(`admin-${action}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('action');
+    if (initial) {
+      window.setTimeout(() => run(initial), 300);
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    const onAction = (e: Event) => run((e as CustomEvent<string>).detail);
+    window.addEventListener('admin:action', onAction);
+    return () => window.removeEventListener('admin:action', onAction);
+  }, []);
+
   // Trigger users fetch on debounced search, role, dept, or page change
   useEffect(() => {
     if (!isLoadingInitial) {
@@ -371,37 +400,24 @@ export default function AdminDashboardPage() {
 
     setIsCreatingUser(true);
     try {
-      let createdUser: User;
       const deptObj = departments.find((d) => d.id === newUserData.department_id);
-
-      try {
-        const res = await adminApi.createUser({
-          email: newUserData.email,
-          password: newUserData.password,
-          full_name: newUserData.full_name,
-          role: newUserData.role,
-          class_id: newUserData.role === 'student' ? newUserData.class_id : undefined,
-          department_id: newUserData.role === 'teacher' ? newUserData.department_id : undefined,
-        });
-        createdUser = res.data;
-        if (deptObj) createdUser.department = deptObj;
-      } catch (err) {
-        createdUser = {
-          id: `usr-${Date.now()}`,
-          full_name: newUserData.full_name,
-          email: newUserData.email,
-          role: newUserData.role,
-          class_id: newUserData.role === 'student' ? newUserData.class_id : undefined,
-          department_id: newUserData.role === 'teacher' ? newUserData.department_id : undefined,
-          department: deptObj,
-          points_balance: 0,
-          created_at: new Date().toISOString(),
-        };
-      }
+      // Errors (taken email, invalid address, short password) go to the catch below
+      // and keep the form open; nothing is shown as created unless the server saved it.
+      const res = await adminApi.createUser({
+        email: newUserData.email.trim(),
+        password: newUserData.password,
+        full_name: newUserData.full_name.trim(),
+        role: newUserData.role,
+        class_id: newUserData.role === 'student' ? newUserData.class_id : undefined,
+        department_id: newUserData.role === 'teacher' ? newUserData.department_id : undefined,
+      });
+      const createdUser: User = res.data;
+      if (deptObj) createdUser.department = deptObj;
 
       setUsers((prev) => [createdUser, ...prev]);
       setTotalUsers((prev) => prev + 1);
       setShowCreateUserModal(false);
+      fetchAllData();
       setNewUserData({
         full_name: '',
         email: '',
@@ -545,7 +561,7 @@ export default function AdminDashboardPage() {
       {/* ── 2. MAIN TWO-COLUMN LAYOUT ──────────────────────────────── */}
       <div className="flex flex-col xl:flex-row gap-6 md:gap-8">
         {/* Left Column: Department Hub (~400px) */}
-        <div className="w-full xl:w-[400px] flex flex-col gap-6">
+        <div id="admin-departments" className="w-full xl:w-[400px] flex flex-col gap-6 scroll-mt-24">
           {/* Create Department Card */}
           <section className="bg-white dark:bg-zinc-900 rounded-2xl border border-[#c7c4d8]/30 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] p-6">
             <div className="flex items-center gap-3 mb-5">
@@ -703,7 +719,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Right Column: User Management (Stitch Table & Filters) */}
-        <div className="flex-1 flex flex-col bg-white dark:bg-zinc-900 rounded-2xl border border-[#c7c4d8]/30 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] overflow-hidden">
+        <div id="admin-users" className="scroll-mt-24 flex-1 flex flex-col bg-white dark:bg-zinc-900 rounded-2xl border border-[#c7c4d8]/30 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)] overflow-hidden">
           {/* Top Bar */}
           <div className="p-6 border-b border-[#c7c4d8]/30 flex flex-col gap-5 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
