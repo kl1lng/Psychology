@@ -10,6 +10,8 @@ export interface ExpertMedia {
   title: string;
   author: { kk: string; ru: string };
   url: string;
+  /** YouTube video id: the video plays inside the platform (youtube-nocookie embed). */
+  youtubeId?: string;
 }
 
 export const expertMedia: ExpertMedia[] = [
@@ -20,6 +22,7 @@ export const expertMedia: ExpertMedia[] = [
     title: 'Күйзелісті жеңу жолдары',
     author: { kk: 'Профессор Күлмаш Елшібаева', ru: 'Профессор Кульмаш Елшибаева' },
     url: 'https://www.youtube.com/watch?v=O8Uk4HB8Gic',
+    youtubeId: 'O8Uk4HB8Gic',
   },
   {
     id: 'v-teen-ru',
@@ -28,6 +31,7 @@ export const expertMedia: ExpertMedia[] = [
     title: 'Подростковый возраст',
     author: { kk: 'Людмила Петрановская', ru: 'Людмила Петрановская' },
     url: 'https://www.youtube.com/watch?v=3lZ9uTJKzgg',
+    youtubeId: '3lZ9uTJKzgg',
   },
   {
     id: 'v-burnout-ru',
@@ -36,6 +40,7 @@ export const expertMedia: ExpertMedia[] = [
     title: 'Синдром профессионального выгорания',
     author: { kk: 'Психотерапевт Дмитрий Ковпак', ru: 'Психотерапевт Дмитрий Ковпак' },
     url: 'https://www.youtube.com/watch?v=91u3J6naq9o',
+    youtubeId: '91u3J6naq9o',
   },
   {
     id: 'p-aggression-kk',

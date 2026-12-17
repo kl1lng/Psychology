@@ -9,11 +9,13 @@ export function InfoDialog({
   onClose,
   closeLabel,
   children,
+  size = 'normal',
 }: {
   title: string | null;
   onClose: () => void;
   closeLabel: string;
   children?: ReactNode;
+  size?: 'normal' | 'wide';
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -33,7 +35,7 @@ export function InfoDialog({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="!m-auto w-[calc(100%-2rem)] max-w-lg max-h-[85vh] rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0 text-zinc-900 dark:text-zinc-100 shadow-2xl backdrop:bg-zinc-950/60 backdrop:backdrop-blur-sm"
+      className={`!m-auto w-[calc(100%-2rem)] ${size === 'wide' ? 'max-w-3xl' : 'max-w-lg'} max-h-[85vh] rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0 text-zinc-900 dark:text-zinc-100 shadow-2xl backdrop:bg-zinc-950/60 backdrop:backdrop-blur-sm`}
     >
       {title && (
         <div className="space-y-4 p-6 sm:p-8">

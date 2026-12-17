@@ -3,11 +3,11 @@ const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' http: https: blob:;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  img-src 'self' blob: data:;
+  img-src 'self' blob: data: https://i.ytimg.com;
   media-src 'self' blob: data:;
   font-src 'self' data: https://fonts.gstatic.com;
   connect-src 'self' ws: wss:;
-  frame-src 'self';
+  frame-src 'self' https://www.youtube-nocookie.com;
   frame-ancestors 'self';
 `
   .replace(/\s{2,}/g, ' ')
