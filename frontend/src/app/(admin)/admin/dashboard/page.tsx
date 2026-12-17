@@ -652,7 +652,7 @@ export default function AdminDashboardPage() {
                 </div>
               ) : (
                 departments.map((dept) => {
-                  const teachersCount = teacherCountsByDept[dept.id] || dept.teachers?.length || 0;
+                  const teachersCount = dept.teachers_count ?? teacherCountsByDept[dept.id] ?? dept.teachers?.length ?? 0;
                   const isCopied = copiedCodes[dept.code];
 
                   return (

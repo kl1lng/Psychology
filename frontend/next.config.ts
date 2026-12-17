@@ -16,9 +16,14 @@ const ContentSecurityPolicy = `
 const nextConfig = {
   reactStrictMode: false,
   output: 'standalone',
+  // FastAPI list routes end with "/" (e.g. /api/v1/assessments/). Without this flag Next.js strips the
+  // slash with a 308, FastAPI then answers 307 to its internal host (http://backend:8000/...), and the
+  // browser cannot follow it: test lists and other list requests fail.
+  skipTrailingSlashRedirect: true,
   async rewrites() {
     const backend = process.env.INTERNAL_API_URL || 'http://localhost:8000';
     return [
+      { source: '/api/:path*/', destination: `${backend}/api/:path*/` },
       { source: '/api/:path*', destination: `${backend}/api/:path*` },
       { source: '/static/:path*', destination: `${backend}/static/:path*` },
     ];

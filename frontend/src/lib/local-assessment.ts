@@ -20,6 +20,7 @@ type LocalDefinition = {
   description: LocalizedText;
   estimated_minutes: number;
   scoring_type?: string;
+  risk_scale_ids?: string[];
   risk_thresholds: Record<string, number>;
   scales: LocalScale[];
   questions: LocalQuestion[];
@@ -117,8 +118,9 @@ export function scoreLocalAssessment(
       ? 'HIGH'
       : totalScore < (thresholds.medium_below ?? 15) ? 'MEDIUM' : 'LOW';
   } else {
-    const relevantScales = testId === 'eysenck_epi_a'
-      ? scales.filter((_, index) => definition.scales[index].id === 'neuroticism')
+    const riskIds = definition.risk_scale_ids;
+    const relevantScales = riskIds?.length
+      ? scales.filter((_, index) => riskIds.includes(definition.scales[index].id))
       : scales;
     const highestPercentage = Math.max(0, ...relevantScales.map((scale) => scale.percentage));
     risk = highestPercentage >= (thresholds.critical ?? 80)

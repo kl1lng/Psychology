@@ -47,6 +47,8 @@ Git-репозиторий создан 2026-10-14 по просьбе поль�
 | `(student)/qa`, `(psychologist)/qa-moderation` | `qaApi` → `/qa/ask`, `/feed`, `/moderation`, `/answer/{id}`, `/like/{id}` → `qa.py` | qa_questions; memory fallback |
 | `(student)/podcasts`, `(psychologist)/podcasts/upload` | `podcastsApi` → `/podcasts/`, `/upload`, DELETE `/{id}` → `podcasts.py` | metadata в PostgreSQL; аудиофайл в `LOCAL_STORAGE_PATH/podcasts`, выдаётся через `/static` |
 | `(student)/podcasts` — блок «Білікті психологтардан» | `components/expert-media-list.tsx` ← `content/expert-media.ts` | статический список 3 видео и 3 подкастов без API; видео играют внутри платформы (окно с youtube-nocookie iframe, CSP frame-src/img-src в `next.config.ts`), подкасты — внешние ссылки Apple Podcasts |
+| Методики Филлипса и Айзенка | `backend/app/data/tests/phillips_school.json`, `eysenck_epi_a.json` генерируются `scripts/build_psy_tests.py` (вопросы, ключ «+/−» и 8 факторов Филлипса по Битяновой 1998; EPI-A: ключ E/N/L и нормы по школьным методичкам; kk — рабочий перевод на проверку). Риск: поле `risk_scale_ids` (Филлипс — `total`, >50% / >75%; Айзенк — `neuroticism`). Фронтенд-копия `mocks/assessment-definitions.json` через `scripts/sync-assessment-definitions.cjs`; тесты `backend/tests/test_psy_test_keys.py` | Без входа тест тоже проходится: при отправке страница `tests/[id]` создаёт анонимную сессию (`guestLogin({ silent: true })`) |
+| Демо-данные школы | `python -m app.demo_seed seed --teachers <json>` / `clear` внутри backend-контейнера | 3 класса (7А, 8Ә, 9Б; 14–18 вымышленных учеников), результаты считаются настоящим движком, повторный Филлипс месяц назад, 6 анонимных результатов; кафедры и ФИО учителей берутся из JSON вне репозитория (реальные имена в git не хранятся). Демо-пользователи: email `demo_*@senimen.demo`, вход невозможен |
 | `(student)/leaderboard` | API клиент → `/leaderboard/` → `leaderboard.py` | users.points_balance; get_current_user guard |
 | `(admin)/admin/dashboard` | `adminApi`, `departmentsApi` → `/admin/stats`, `/users`, `/users/{id}`, `/departments/`, `/{id}` → admin.py / departments.py | users, departments; связанные записи при удалении; DepartmentStore fallback |
 | Профиль пользователя | `usersApi` → `/users/{id}` → `users.py` | users |
@@ -56,6 +58,8 @@ Git-репозиторий создан 2026-10-14 по просьбе поль�
 | `breathing`, `(student)/self-help` | Компоненты самопомощи; первая вкладка «Сізге көмектесетін техникалар» — `components/self-help-techniques.tsx` ← `content/self-help-techniques.ts` | 13 техник в 4 группах (kk от владельца, ru — перевод на проверку психологу); карточка с названием, описание в `<dialog>`; box-breathing, audio-player; клиентская логика |
 
 Route groups `(student)`, `(psychologist)` и т. п. не входят в URL: например `/tests`, `/dashboard`, `/archive`. `app/psychologist/dashboard/page.tsx` отдельно переиспользует страницу `(psychologist)/dashboard`. Также существуют `app/page.tsx` и `(student)/page.tsx`: при работе с корневым URL проверяй обе, сборка в рамках анализа не проверялась.
+
+Прокси `/api` в `next.config.ts` сохраняет завершающий `/` (`skipTrailingSlashRedirect`), а backend (`main.py`, `_TrailingSlashMiddleware`) обслуживает списки и без `/`: раньше запросы вида `/api/v1/assessments/` уходили редиректом на внутренний `http://backend:8000` и списки не загружались.
 
 Клиентские обновления чата выполняются через защищённые API-маршруты с периодическим опросом. Аналитика активности агрегируется backend-маршрутом `/analytics/activity`; frontend не обращается напрямую к хранилищу данных.
 

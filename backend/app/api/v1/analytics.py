@@ -126,6 +126,13 @@ async def get_results(
     }
 
 
+def _text(value: Any, lang: str = "ru") -> str:
+    """Scale names and interpretations are stored as {"ru", "kk"}; the cabinet shows one string."""
+    if isinstance(value, dict):
+        return str(value.get(lang) or value.get("ru") or next(iter(value.values()), ""))
+    return str(value)
+
+
 @router.get("/monthly-comparison")
 async def get_monthly_comparison(
     class_id: Optional[str] = Query(None),
@@ -168,7 +175,7 @@ async def get_monthly_comparison(
         key = (row.get("student_id"), test_id)
         group = grouped.setdefault(key, {"student_id": row.get("student_id"), "student_name": user.get("full_name") or "—", "class_id": user.get("class_id") or "—", "test_id": test_id, "test_name": row.get("test_name") or test_id})
         if period not in group:
-            group[period] = {"date": row.get("created_at"), "risk_level": row.get("risk_level"), "scales": [{"name": s.scale_name, "score": s.raw_score, "max_score": s.max_score} for s in scored["scales"]]}
+            group[period] = {"date": row.get("created_at"), "risk_level": row.get("risk_level"), "scales": [{"name": _text(s.scale_name), "score": s.raw_score, "max_score": s.max_score} for s in scored["scales"]]}
     items = [g for g in grouped.values() if "current" in g and "previous" in g]
     return {"current_from": current_start.date().isoformat(), "previous_from": previous_start.date().isoformat(), "items": items}
 
@@ -209,11 +216,11 @@ async def get_assessment_detail(assessment_id: str, _auth: dict = Depends(get_cu
             scored = score_assessment(test_id, answers_list)
             scales = [
                 {
-                    "scale_name": s.scale_name,
+                    "scale_name": _text(s.scale_name),
                     "raw_score": s.raw_score,
                     "max_score": s.max_score,
                     "percentage": s.percentage,
-                    "interpretation": s.interpretation,
+                    "interpretation": _text(s.interpretation),
                 }
                 for s in scored["scales"]
             ]
@@ -325,13 +332,27 @@ async def get_class_comparison(_auth: dict = Depends(get_current_psychologist)):
         cid = u.get("class_id") or "Без класса"
         classes_students.setdefault(cid, []).append(uid)
 
-    # 2. Fetch assessment results
-    assessments_res = sb.table("assessment_results").select("student_id, risk_level").execute()
-    assessments_by_class: Dict[str, List[str]] = {}
+    # 2. Fetch assessment results. Each student counts once: the most serious level among
+    #    their latest result for every method (repeat attempts do not inflate a class).
+    assessments_res = sb.table("assessment_results").select("student_id, test_id, risk_level, created_at").execute()
+    latest: Dict[tuple, Dict[str, Any]] = {}
     for a in (assessments_res.data or []):
-        sid = a["student_id"]
-        cid = users_map.get(sid, {}).get("class_id") or "Без класса"
+        key = (a["student_id"], a.get("test_id"))
+        if key not in latest or str(a.get("created_at") or "") > str(latest[key].get("created_at") or ""):
+            latest[key] = a
+    severity = {"LOW": 0, "MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}
+    student_level: Dict[str, str] = {}
+    for (sid, _test), a in latest.items():
         lvl = a.get("risk_level", "LOW")
+        if severity.get(lvl, 0) >= severity.get(student_level.get(sid, "LOW"), 0):
+            student_level[sid] = lvl
+    tests_by_class: Dict[str, int] = {}
+    for a in (assessments_res.data or []):
+        cid = users_map.get(a["student_id"], {}).get("class_id") or "Без класса"
+        tests_by_class[cid] = tests_by_class.get(cid, 0) + 1
+    assessments_by_class: Dict[str, List[str]] = {}
+    for sid, lvl in student_level.items():
+        cid = users_map.get(sid, {}).get("class_id") or "Без класса"
         assessments_by_class.setdefault(cid, []).append(lvl)
 
     # 3. Fetch mood entries
@@ -359,7 +380,7 @@ async def get_class_comparison(_auth: dict = Depends(get_current_psychologist)):
     for cid in all_classes:
         students_count = len(classes_students.get(cid, []))
         class_risks = assessments_by_class.get(cid, [])
-        total_tests = len(class_risks)
+        total_tests = len(class_risks)  # students with at least one result
 
         risk_counts = {"LOW": 0, "MEDIUM": 0, "HIGH": 0, "CRITICAL": 0}
         for lvl in class_risks:
@@ -376,7 +397,8 @@ async def get_class_comparison(_auth: dict = Depends(get_current_psychologist)):
             {
                 "class_id": cid,
                 "total_students": students_count,
-                "total_assessments": total_tests,
+                "total_assessments": tests_by_class.get(cid, 0),
+                "tested_students": total_tests,
                 "avg_stress": avg_stress,
                 "risk_counts": risk_counts,
                 "critical_pct": critical_pct,

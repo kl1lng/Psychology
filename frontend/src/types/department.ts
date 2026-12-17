@@ -7,6 +7,7 @@ export interface Department {
   created_at?: string;
   updated_at?: string;
   teachers?: User[];
+  teachers_count?: number;
 }
 
 export interface DepartmentCreate {

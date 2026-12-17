@@ -17,7 +17,15 @@ router = APIRouter(prefix="/departments", tags=["Departments"])
 async def list_departments(_auth: dict = Depends(get_current_admin)):
     """List school departments from the local database with a small in-memory fallback."""
     departments = DepartmentStore.list_all()
-    return [DepartmentOut(**d) for d in departments]
+    counts: dict = {}
+    try:
+        teachers = get_database().table("users").select("department_id").eq("role", "teacher").execute().data or []
+        for t in teachers:
+            if t.get("department_id"):
+                counts[t["department_id"]] = counts.get(t["department_id"], 0) + 1
+    except Exception:
+        counts = {}
+    return [DepartmentOut(**{**d, "teachers_count": counts.get(d["id"], 0)}) for d in departments]
 
 
 @router.get("/{dept_id}", response_model=DepartmentWithTeachers)

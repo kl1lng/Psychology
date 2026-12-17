@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import {
   Card,
   CardContent,
@@ -81,11 +81,9 @@ export default function BarPatternChart({
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
-          <AreaChart accessibilityLayer data={chartData}>
+          {/* One stacked column per class: each student counted once (latest result per method). */}
+          <BarChart accessibilityLayer data={chartData}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" />
-            <defs>
-              <HatchedBackgroundPattern config={chartConfig} />
-            </defs>
             <XAxis
               dataKey="name"
               tickLine={false}
@@ -100,84 +98,33 @@ export default function BarPatternChart({
             />
             <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
-            <Area
+            <Bar
               dataKey="norm"
-              type="natural"
-              fill="url(#bar-background-pattern-norm)"
-              fillOpacity={0.4}
-              stroke="var(--color-norm)"
+              fill="var(--color-norm)"
               stackId="a"
-              strokeWidth={0.8}
+              maxBarSize={56}
             />
-            <Area
+            <Bar
               dataKey="medium"
-              type="natural"
-              fill="url(#bar-background-pattern-medium)"
-              fillOpacity={0.4}
-              stroke="var(--color-medium)"
+              fill="var(--color-medium)"
               stackId="a"
-              strokeWidth={0.8}
+              maxBarSize={56}
             />
-            <Area
+            <Bar
               dataKey="high"
-              type="natural"
-              fill="url(#bar-background-pattern-high)"
-              fillOpacity={0.4}
-              stroke="var(--color-high)"
+              fill="var(--color-high)"
               stackId="a"
-              strokeWidth={0.8}
+              maxBarSize={56}
             />
-            <Area
+            <Bar
               dataKey="critical"
-              type="natural"
-              fill="url(#bar-background-pattern-critical)"
-              fillOpacity={0.4}
-              stroke="var(--color-critical)"
+              fill="var(--color-critical)"
               stackId="a"
-              strokeWidth={0.8}
+              maxBarSize={56} radius={[6, 6, 0, 0]}
             />
-          </AreaChart>
+          </BarChart>
         </ChartContainer>
       </CardContent>
     </Card>
   );
 }
-
-const HatchedBackgroundPattern = ({ config }: { config: ChartConfig }) => {
-  const items = Object.fromEntries(
-    Object.entries(config).map(([key, value]) => [key, value.color])
-  );
-  return (
-    <>
-      {Object.entries(items).map(([key, value]) => (
-        <g key={key}>
-          <linearGradient
-            id={`bar-pattern-gradient-${key}`}
-            x1="0"
-            y1="0"
-            x2="1"
-            y2="0"
-          >
-            <stop offset="50%" stopColor={value} stopOpacity={0.2} />
-            <stop offset="50%" stopColor={value} />
-          </linearGradient>
-          <pattern
-            id={`bar-background-pattern-${key}`}
-            x="0"
-            y="0"
-            width="40"
-            height="10"
-            patternUnits="userSpaceOnUse"
-            overflow="visible"
-          >
-            <rect
-              width="40"
-              height="10"
-              fill={`url(#bar-pattern-gradient-${key})`}
-            />
-          </pattern>
-        </g>
-      ))}
-    </>
-  );
-};

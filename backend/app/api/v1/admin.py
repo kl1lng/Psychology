@@ -78,7 +78,7 @@ async def get_users_list(
 
         # 1. Base query with specific columns
         query = sb.table("users").select(
-            "id, email, full_name, role, class_id, points_balance, created_at",
+            "id, email, full_name, role, class_id, department_id, points_balance, created_at",
             count="exact"
         )
 

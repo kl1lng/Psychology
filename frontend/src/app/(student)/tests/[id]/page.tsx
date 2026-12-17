@@ -37,6 +37,7 @@ export default function StudentTestTakingPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<AssessmentResult | null>(null);
+  const { user, guestLogin } = useAuth();
 
   useEffect(() => {
     setLoading(true);
@@ -69,6 +70,8 @@ export default function StudentTestTakingPage() {
 
     setSubmitting(true);
     try {
+      // Without an account the test is still taken anonymously: a guest session is created first.
+      if (!user) await guestLogin({ silent: true });
       const res = await assessmentsApi.submit(id, answerList);
       setResult(res.data);
       triggerConfetti();

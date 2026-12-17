@@ -12,7 +12,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<User>;
   demoLogin: () => User;
-  guestLogin: () => Promise<string>;
+  guestLogin: (options?: { silent?: boolean }) => Promise<string>;
   logout: () => void;
   refreshUser: () => Promise<User | null>;
 }
@@ -100,8 +100,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return demoUser;
   };
 
-  const guestLogin = async (): Promise<string> => {
-    setIsLoading(true);
+  // silent: keep the current page mounted (no full-screen loader), e.g. when a test is submitted without an account.
+  const guestLogin = async (options?: { silent?: boolean }): Promise<string> => {
+    if (!options?.silent) setIsLoading(true);
     try {
       const res = await authApi.guestLogin();
       const { access_token, guest_id } = res.data;
@@ -123,7 +124,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUser(guestUser);
       return guest_id;
     } finally {
-      setIsLoading(false);
+      if (!options?.silent) setIsLoading(false);
     }
   };
 

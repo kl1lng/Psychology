@@ -156,9 +156,10 @@ def score_assessment(test_id: str, answers: List[AnswerItem]) -> Dict[str, Any]:
 
     thresholds = config.get("risk_thresholds", {})
     risk_scales = scale_results
-    if test_id == "eysenck_epi_a":
-        # Sociability and response validity are not distress measures.
-        risk_scales = [result for definition, result in zip(config["scales"], scale_results) if definition["id"] == "neuroticism"]
+    risk_scale_ids = config.get("risk_scale_ids")
+    if risk_scale_ids:
+        # Only the listed scales measure distress (e.g. Eysenck neuroticism, Phillips whole-test anxiety).
+        risk_scales = [result for definition, result in zip(config["scales"], scale_results) if definition["id"] in risk_scale_ids]
     risk = RiskLevel.LOW if test_id == "klimov_ddo" else _determine_risk(risk_scales, thresholds, scoring_type)
     points = _calc_reward_points(risk)
 

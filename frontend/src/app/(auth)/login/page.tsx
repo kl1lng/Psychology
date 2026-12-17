@@ -33,9 +33,11 @@ export default function LoginPage() {
         router.push('/tests');
       }
     } catch (err: unknown) {
-      const msg = err && typeof err === 'object' && 'response' in err
-        ? ((err as { response?: { data?: { detail?: string } } }).response?.data?.detail)
+      const detail = err && typeof err === 'object' && 'response' in err
+        ? ((err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail)
         : null;
+      // FastAPI validation errors arrive as an array of objects: show the generic text instead of crashing.
+      const msg = typeof detail === 'string' ? detail : null;
       setError(msg || 'Ошибка входа. Проверьте электронную почту и пароль.');
     } finally {
       setLoading(false);
@@ -49,9 +51,11 @@ export default function LoginPage() {
       await guestLogin();
       router.push('/chat');
     } catch (err: unknown) {
-      const msg = err && typeof err === 'object' && 'response' in err
-        ? ((err as { response?: { data?: { detail?: string } } }).response?.data?.detail)
+      const detail = err && typeof err === 'object' && 'response' in err
+        ? ((err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail)
         : null;
+      // FastAPI validation errors arrive as an array of objects: show the generic text instead of crashing.
+      const msg = typeof detail === 'string' ? detail : null;
       setError(msg || 'Ошибка создания анонимной сессии');
     } finally {
       setGuestLoading(false);

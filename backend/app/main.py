@@ -55,6 +55,10 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 from app.api.router import api_router
+from app.api.v1 import (
+    auth, users, assessments, mood, chat, appointments, intakes, analytics,
+    podcasts, leaderboard, admin, qa, departments,
+)
 
 # ─── Static files (audio, uploads) ───────────────────────────────────────────
 static_dir = str(Path(settings.local_storage_path).resolve())
@@ -63,6 +67,36 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 # ─── Routes ──────────────────────────────────────────────────────────────────
 app.include_router(api_router)
+
+# List routes are declared as ".../" (e.g. /api/v1/assessments/). A request without the slash used to
+# get a 307 to this container's internal host (http://backend:8000/...), which browsers cannot reach
+# behind the Next.js proxy. Serve such requests directly instead of redirecting.
+def _collect_slash_routes(router, prefix: str = "") -> set:
+    paths = set()
+    for route in router.routes:
+        path = getattr(route, "path", None)
+        if path and path.endswith("/") and len(path) > 1:
+            paths.add((prefix + path).rstrip("/"))
+    return paths
+
+
+_SLASH_ROUTES = set()
+for _module in (auth, users, assessments, mood, chat, appointments, intakes, analytics,
+                podcasts, leaderboard, admin, qa, departments):
+    _SLASH_ROUTES |= _collect_slash_routes(_module.router, api_router.prefix)
+
+
+class _TrailingSlashMiddleware:
+    def __init__(self, asgi_app):
+        self.app = asgi_app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope.get("path") in _SLASH_ROUTES:
+            scope = dict(scope, path=scope["path"] + "/", raw_path=(scope["path"] + "/").encode())
+        await self.app(scope, receive, send)
+
+
+app.add_middleware(_TrailingSlashMiddleware)
 
 
 # ─── Health check ────────────────────────────────────────────────────────────
