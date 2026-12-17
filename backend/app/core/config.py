@@ -15,8 +15,8 @@ class Settings(BaseSettings):
 
     # Optional Gemini replies in the student chat (empty key = rule-based bot only).
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-flash-latest"
-    gemini_timeout_seconds: float = 12.0
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_timeout_seconds: float = 20.0
     internal_database_jwt_secret: str = ""
     local_storage_path: str = "static"
 
